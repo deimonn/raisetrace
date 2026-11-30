@@ -26,9 +26,8 @@ AR = ar
 # md2manc binary to use for generating documentation
 MD2MANC = md2manc
 
-# c compilation flags; override without -W* if compiler does not support warning
-# flags
-CFLAGS = -g -O0 -Wall -Wextra -Wpedantic -Wvla
+# c compilation flags
+CFLAGS = -g -O0
 # archive creation flags
 ARFLAGS = rcs
 # c preprocessing flags; if overriding this, make sure to include the original
