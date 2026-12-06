@@ -36,8 +36,11 @@ jobs:
         run: |
           git clone --depth=1 --revision=793921876c981ce49759114d7bb89bb89b2d3a2d https://github.com/ianlancetaylor/libbacktrace
           cd libbacktrace
-          ./configure --prefix="$GITHUB_WORKSPACE/staging/libbacktrace"
-          make && make install
+          ./configure && make
+          mkdir -p "$GITHUB_WORKSPACE/staging/libbacktrace/include"
+          cp backtrace.h backtrace-supported.h "$GITHUB_WORKSPACE/staging/libbacktrace/include"
+          mkdir -p "$GITHUB_WORKSPACE/staging/libbacktrace/lib"
+          cp .libs/libbacktrace.a "$GITHUB_WORKSPACE/staging/libbacktrace/lib"
           cp "$RUNNER_TEMP/libbacktrace/LICENSE" "$GITHUB_WORKSPACE/staging/libbacktrace/LICENSE"
         env:
           CFLAGS: ${{ case(inputs.build-type == 'Debug', '-g -O0', '-O2 -DNDEBUG') }}
