@@ -57,13 +57,13 @@ install:
 	cp -f raisetrace.pc $(DESTDIR)$(LIBDIR)/pkgconfig
 
 	mkdir -p $(DESTDIR)$(MANDIR)/man3
-	[ -n "$(DOCS)" ] && cp -f $(DOCS) $(DESTDIR)$(MANDIR)/man3
+	[ -z "$(DOCS)" ] || cp -f $(DOCS) $(DESTDIR)$(MANDIR)/man3
 
 uninstall:
 	-cd $(DESTDIR)$(INCLUDEDIR) && rm -f raisetrace.h
 	-cd $(DESTDIR)$(LIBDIR) && rm -f libraisetrace.a
 	-cd $(DESTDIR)$(LIBDIR)/pkgconfig && rm -f raisetrace.pc
-	-[ -n "$(DOCS)" ] && cd $(DESTDIR)$(MANDIR)/man3 && rm -f $(DOCS)
+	-[ -z "$(DOCS)" ] || cd $(DESTDIR)$(MANDIR)/man3 && rm -f $(DOCS)
 
 check: $(TESTS)
 	sh test_raised.sh $(TESTS)
