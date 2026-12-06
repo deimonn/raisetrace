@@ -1,0 +1,32 @@
+name: Build
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/build.yml'
+      - 'Makefile'
+      - 'test_raised.sh'
+      - '**.c'
+      - '**.h'
+      - '**.3.md'
+  push:
+    branches:
+      - '*'
+    paths:
+      - '.github/workflows/build.yml'
+      - 'Makefile'
+      - 'test_raised.sh'
+      - '**.c'
+      - '**.h'
+      - '**.3.md'
+jobs:
+  check-build:
+    name: Check build
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-26.04, macos-26, windows-2025]
+    uses: $/.github/workflows/reusable-build.yml
+    with:
+      runner: ${{ matrix.runner }}
+      build-type: Debug

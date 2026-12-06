@@ -44,6 +44,10 @@ __pycache__
 .cache
 .clangd/
 
+# ci/cd artifacts
+/staging
+/*.tar.gz
+
 # build artifacts
 test_*
 !test_*.*

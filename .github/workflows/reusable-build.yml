@@ -1,0 +1,102 @@
+name: Reusable build
+on:
+  workflow_call:
+    inputs:
+      # runner image
+      runner:
+        required: true
+        type: string
+      # build type; e.g. 'Debug' or 'Release'
+      build-type:
+        required: true
+        type: string
+      # whether to upload artifacts to the release that triggered the workflow
+      release:
+        required: false
+        type: boolean
+jobs:
+  reusable-build:
+    runs-on: ${{ inputs.runner }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Cache libbacktrace
+        id: cache
+        uses: actions/cache@v6
+        with:
+          path: staging/libbacktrace
+          key: ${{ inputs.runner }}-${{ inputs.build-type }}-libbacktrace-793921876c981ce49759114d7bb89bb89b2d3a2d-rev1
+
+      - name: Build & install libbacktrace
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          git clone --depth=1 --revision=793921876c981ce49759114d7bb89bb89b2d3a2d https://github.com/ianlancetaylor/libbacktrace
+          cd libbacktrace
+          ./configure --prefix="$GITHUB_WORKSPACE/staging/libbacktrace"
+          make && make install
+          cp "$RUNNER_TEMP/libbacktrace/LICENSE" "$GITHUB_WORKSPACE/staging/libbacktrace/LICENSE"
+        env:
+          CFLAGS: ${{ case(inputs.build-type == 'Debug', '-g -O0', '-O2 -DNDEBUG') }}
+        working-directory: ${{ runner.temp }}
+
+      - name: Fetch md2manc
+        run: |
+          curl -LO "https://github.com/deimonn/md2manc/releases/download/0.2.0/$ARCHIVE"
+          tar -C staging -vaxf "$ARCHIVE" md2manc
+        env:
+          ARCHIVE: md2manc-${{ runner.os }}-${{ runner.arch }}.tar.gz
+
+      - name: Build raisetrace
+        run: |
+          make CC=cc \
+               CFLAGS="$CFLAGS -Istaging/libbacktrace/include -Wall -Wextra -Wpedantic -Wvla" \
+               LDFLAGS="-Lstaging/libbacktrace/lib" \
+               MD2MANC="./staging/md2manc/bin/md2manc"
+        env:
+          CFLAGS: ${{ case(inputs.build-type == 'Debug', '-g -O0', '-O2 -DNDEBUG') }}
+
+      - name: Test raisetrace
+        run: |
+          make CC=cc \
+               CFLAGS="$CFLAGS -Istaging/libbacktrace/include -Wall -Wextra -Wpedantic -Wvla" \
+               LDFLAGS="-Lstaging/libbacktrace/lib" \
+               MD2MANC="./staging/md2manc/bin/md2manc" check
+        env:
+          CFLAGS: ${{ case(inputs.build-type == 'Debug', '-g -O0', '-O2 -DNDEBUG') }}
+
+      - name: Install raisetrace
+        run: make PREFIX=staging/raisetrace install
+
+      - name: Copy dependencies
+        run: |
+          cp staging/libbacktrace/include/*.h staging/raisetrace/include
+          cp staging/libbacktrace/lib/lib*.a staging/raisetrace/lib
+
+      - name: Copy licenses
+        run: |
+          mkdir -p staging/raisetrace/share/licenses/raisetrace
+          cp LICENSE staging/raisetrace/share/licenses/raisetrace
+          mkdir -p staging/raisetrace/share/licenses/libbacktrace
+          cp staging/libbacktrace/LICENSE staging/raisetrace/share/licenses/libbacktrace
+
+      - name: Package
+        run: tar -C staging -vacf "raisetrace-$BUILD_LABEL.tar.gz" raisetrace
+        env:
+          BUILD_LABEL: ${{ runner.os }}-${{ runner.arch }}-${{ inputs.build-type }}
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v7
+        with:
+          path: raisetrace-${{ runner.os }}-${{ runner.arch }}-${{ inputs.build-type }}.tar.gz
+          archive: false
+
+      - name: Upload to release
+        run: gh release upload "$GITHUB_REF_NAME" "raisetrace-$BUILD_LABEL.tar.gz"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BUILD_LABEL: ${{ runner.os }}-${{ runner.arch }}-${{ inputs.build-type }}
+        if: inputs.release
