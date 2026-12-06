@@ -255,10 +255,12 @@ static int print_message(char *buf, int bufsz, int signum, siginfo_t *si)
     case SIGXFSZ:
         return snprintf(buf, bufsz, "raised SIGXFSZ: file size limit exceeded");
     default:
+#if defined(SIGRTMIN) && defined(SIGRTMAX)
         if (signum >= SIGRTMIN && signum <= SIGRTMAX)
             return snprintf(buf, bufsz,
                             "raised SIGRTMIN+%i: user-defined realtime signal",
                             signum - SIGRTMIN);
+#endif
 
         return snprintf(buf, bufsz, "raised unknown signal");
     }
