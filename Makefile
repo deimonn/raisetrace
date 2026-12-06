@@ -46,7 +46,7 @@ DOCS = RAISETRACE_CONTINUE.3 RAISETRACE_DEFAULT.3 raisetrace.3 \
 # test list
 TESTS = test_raisetrace test_raisetrace_callback
 
-all: compile_flags.txt libraisetrace.a raisetrace.pc $(DOCS)
+all: libraisetrace.a raisetrace.pc $(DOCS)
 
 install:
 	mkdir -p $(DESTDIR)$(INCLUDEDIR)
@@ -72,6 +72,10 @@ clean:
 	-rm -f compile_flags.txt libraisetrace.a raisetrace.pc $(OBJS) $(DOCS)
 	-rm -f *.log $(TESTS)
 
+flags:
+	echo -xc -std=c99 $(CFLAGS) $(CPPFLAGS) | tr " " "\n" > compile_flags.txt
+	echo -Wno-empty-translation-unit >> compile_flags.txt
+
 format:
 	sh check_format.sh
 
@@ -84,10 +88,6 @@ format:
 
 $(OBJS): raisetrace.h
 $(TESTS): libraisetrace.a
-
-compile_flags.txt:
-	echo -xc -std=c99 $(CFLAGS) $(CPPFLAGS) | tr " " "\n" > $@
-	echo -Wno-empty-translation-unit >> $@
 
 libraisetrace.a: $(OBJS)
 	$(AR) $(ARFLAGS) $@ $?
