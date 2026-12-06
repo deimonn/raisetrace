@@ -1,5 +1,8 @@
 # raisetrace
 
+[![Build Status](https://img.shields.io/github/actions/workflow/status/deimonn/raisetrace/build.yml?branch=master&event=push)](https://github.com/deimonn/raisetrace/actions/workflows/build.yml?query=event%3Apush+branch%3Amaster)
+[![Latest Release](https://img.shields.io/github/v/release/deimonn/raisetrace?include_prereleases)](https://github.com/deimonn/raisetrace/releases)
+
 **raisetrace** is a simple library for generating messages with stack traces when a signal or exception is raised. You set it up like so:
 
 ```C
