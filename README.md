@@ -19,7 +19,7 @@ This would make the program generate a stack trace before it terminates when it 
 
 ### Prerequisites
 
-- UNIX-like environment (use [MSYS2](https://www.msys2.org/) on Windows)
+- UNIX shell
 - C99 compiler
 - Make
 - [libbacktrace](https://github.com/ianlancetaylor/libbacktrace) ≥1.0
