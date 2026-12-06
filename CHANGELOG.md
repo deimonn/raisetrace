@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Added a new optional callback **raisetrace_callback** that is invoked in place of the default handling logic and can be used to perform a custom action or simply print to a different stream when a raised signal or exception is caught
 - Added support for building and using the library on Windows
+- Project now distributes binary archives on release
 
 ### Changed
 
