@@ -48,7 +48,7 @@ Note that all error codes are negated. To convert them to regular **errno**(3) v
 
 # Reporting bugs
 
-If you think you've found a bug, please open an issue in <https://github.com/deimonn/raisetrace/issues> or email <deimonn@outlook.com>.
+For reporting a bug, please open an issue in <https://github.com/deimonn/raisetrace/issues> or email <deimonn@outlook.com>.
 
 # See also
 

@@ -86,7 +86,7 @@ int main(void)
 
 # Reporting bugs
 
-If you think you've found a bug, please open an issue in <https://github.com/deimonn/raisetrace/issues> or email <deimonn@outlook.com>.
+For reporting a bug, please open an issue in <https://github.com/deimonn/raisetrace/issues> or email <deimonn@outlook.com>.
 
 # See also
 

@@ -28,11 +28,11 @@ extern const int raisetrace_unhandled[];
 
   By default these terminate the program abnormally when unhandled, but do not invoke additional actions.
 
-For most programs, **raisetrace_faults** will be enough. **raisetrace_unhandled** is useful if you wish to catch all cases of unhandled terminating signals.
+For most programs, **raisetrace_faults** will be enough. **raisetrace_unhandled** is useful to catch all cases of unhandled terminating signals.
 
 # Reporting bugs
 
-If you think you've found a bug, please open an issue in <https://github.com/deimonn/raisetrace/issues> or email <deimonn@outlook.com>.
+For reporting a bug, please open an issue in <https://github.com/deimonn/raisetrace/issues> or email <deimonn@outlook.com>.
 
 # See also
 
