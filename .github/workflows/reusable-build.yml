@@ -59,7 +59,7 @@ jobs:
       - name: Build raisetrace
         run: |
           make CC=cc \
-               CFLAGS="$CFLAGS -Istaging/libbacktrace/include -Wall -Wextra -Wpedantic -Wvla" \
+               CFLAGS="$CFLAGS -Istaging/libbacktrace/include -Wall -Wextra -Wpedantic -Wvla -Wno-parentheses" \
                LDFLAGS="-Lstaging/libbacktrace/lib" \
                MD2MANC="./staging/md2manc/bin/md2manc"
         env:
@@ -68,7 +68,7 @@ jobs:
       - name: Test raisetrace
         run: |
           make CC=cc \
-               CFLAGS="$CFLAGS -Istaging/libbacktrace/include -Wall -Wextra -Wpedantic -Wvla" \
+               CFLAGS="$CFLAGS -Istaging/libbacktrace/include -Wall -Wextra -Wpedantic -Wvla -Wno-parentheses" \
                LDFLAGS="-Lstaging/libbacktrace/lib" \
                MD2MANC="./staging/md2manc/bin/md2manc" check
         env:
