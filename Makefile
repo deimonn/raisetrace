@@ -69,7 +69,7 @@ check: $(TESTS)
 	sh test_raised.sh $(TESTS)
 
 clean:
-	-rm -f compile_flags.txt libraisetrace.a raisetrace.pc $(OBJS) $(DOCS)
+	-rm -f libraisetrace.a raisetrace.pc $(OBJS) $(DOCS)
 	-rm -f *.log $(TESTS)
 
 flags:
