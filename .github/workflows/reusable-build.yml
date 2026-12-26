@@ -48,13 +48,10 @@ jobs:
 
       - name: Fetch md2manc
         run: |
-          # TODO: remove package manager calls below when upgrading the md2manc version
-          [[ "$RUNNER_OS" = "Linux" ]] && sudo apt install -y libmd4c0
-          [[ "$RUNNER_OS" = "macOS" ]] && brew install md4c
-          curl -LO "https://github.com/deimonn/md2manc/releases/download/0.2.0/$ARCHIVE"
+          curl -LO "https://github.com/deimonn/md2manc/releases/download/0.3.0/$ARCHIVE"
           tar -C staging -vaxf "$ARCHIVE" md2manc
         env:
-          ARCHIVE: md2manc-${{ runner.os }}-${{ runner.arch }}.tar.gz
+          ARCHIVE: md2manc-${{ runner.os }}-${{ runner.arch }}-Release.tar.gz
 
       - name: Build raisetrace
         run: |
